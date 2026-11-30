@@ -130,7 +130,7 @@ elements['g-principal'].value='1000000'; run('setGrowthMode("price")');
 assert.equal(elements['g-warning'].hidden,true);
 assert.equal(elements['g-value'].textContent,run('fmt(growthSeries(10000,20,8)[20])'));
 // life curve
-const life={'l-salary':'60000','l-age':'35','l-retire':'65','l-end':'90','l-inflation':'2','l-food':'600','l-living':'15000','l-rent':'15000','l-house-price':'15000000','l-house-age':'40','l-loan':'12000000','l-loan-rate':'2.2','l-loan-years':'30','l-car1':'1000000','l-car2':'600000','l-car-years':'10','l-edu':'2000000','l-edu-age':'45','l-eu':'1','l-eu-cost':'100000','l-asia':'1','l-asia-cost':'45000','l-travel-end':'80'};
+const life={'l-salary':'60000','l-start-salary':'30000','l-age':'35','l-retire':'65','l-end':'90','l-inflation':'2','l-food':'600','l-living':'15000','l-rent':'15000','l-house-price':'15000000','l-house-age':'40','l-loan':'12000000','l-loan-rate':'2.2','l-loan-years':'30','l-car1':'1000000','l-car2':'600000','l-car-years':'10','l-edu':'2000000','l-edu-age':'45','l-eu':'1','l-eu-cost':'100000','l-asia':'1','l-asia-cost':'45000','l-travel-end':'80'};
 elements['l-house'].value='rent';
 for(const [k,v] of Object.entries(life))elements[k].value=v;
 run('renderLife()');
@@ -147,6 +147,16 @@ assert.equal(elements['c-value'].textContent,'—');
 assert.ok(elements['l-error'].textContent.length>0);
 elements['l-retire'].value='65'; run('renderLife()');
 assert.equal(elements['l-error'].textContent,'');
+// 每月支出平均＝總需求÷工作年數÷12；退休前月薪＝平均×2－起薪
+const tg=run('lifeTarget({age:35,retire:65,startSalary:30000},45505000)');
+assert.ok(Math.abs(tg.monthly-45505000/30/12)<1e-6&&Math.abs(tg.finalSalary-(45505000/360*2-30000))<1e-6&&tg.years===30);
+assert.equal(run('lifeTarget({age:65,retire:65,startSalary:0},100)'),null);
+assert.ok(elements['l-target'].innerHTML.includes('退休前月薪'));
+assert.ok(elements['l-target'].innerHTML.includes('每月還差'));
+// 對照：每月支出平均＝生活支出＋存給退休（總需求＝退休前支出＋退休後支出）
+const o2=run('readLife()'),c2=run('lifeCashflow(readLife())'),t2=run('lifeTarget(readLife(),lifeNeeds(readLife()).reduce((a,r)=>a+r[2],0))');
+assert.ok(Math.abs(t2.monthly*t2.years*12-(c2.preExpense+c2.retExpense))<1e-3);
+assert.equal(run('lifeNeeds('+JSON.stringify({...JSON.parse(JSON.stringify(o2)),eduAge:20})+')').find(r=>r[0]==='育')[2],0);
 // 食衣住行育樂
 const full={age:35,retire:65,end:90,inflation:0,assets:0,monthly:0,rate1:0,rate2:0,income:20000,food:600,living:15000,house:'rent',rent:15000,housePrice:15000000,houseAge:40,loan:0,loanRate:2,loanYears:30,car1:1000000,car2:600000,carYears:10,edu:2000000,eduAge:45,eu:1,euCost:100000,asia:1,asiaCost:45000,travelEnd:80,dreams:[]};
 const needs=run('lifeNeeds('+JSON.stringify(full)+')');

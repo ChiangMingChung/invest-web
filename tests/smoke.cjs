@@ -130,7 +130,7 @@ elements['g-principal'].value='1000000'; run('setGrowthMode("price")');
 assert.equal(elements['g-warning'].hidden,true);
 assert.equal(elements['g-value'].textContent,run('fmt(growthSeries(10000,20,8)[20])'));
 // life curve
-const life={'l-salary':'60000','l-age':'35','l-retire':'65','l-end':'90','l-inflation':'2','l-food':'600','l-living':'15000','l-rent':'15000','l-house-price':'15000000','l-house-age':'40','l-car1':'1000000','l-car2':'600000','l-car-years':'10','l-edu':'2000000','l-edu-age':'45','l-eu':'1','l-eu-cost':'100000','l-asia':'1','l-asia-cost':'45000','l-travel-end':'80'};
+const life={'l-salary':'60000','l-age':'35','l-retire':'65','l-end':'90','l-inflation':'2','l-food':'600','l-living':'15000','l-rent':'15000','l-house-price':'15000000','l-house-age':'40','l-loan':'12000000','l-loan-rate':'2.2','l-loan-years':'30','l-car1':'1000000','l-car2':'600000','l-car-years':'10','l-edu':'2000000','l-edu-age':'45','l-eu':'1','l-eu-cost':'100000','l-asia':'1','l-asia-cost':'45000','l-travel-end':'80'};
 elements['l-house'].value='rent';
 for(const [k,v] of Object.entries(life))elements[k].value=v;
 run('renderLife()');
@@ -148,23 +148,32 @@ assert.ok(elements['l-error'].textContent.length>0);
 elements['l-retire'].value='65'; run('renderLife()');
 assert.equal(elements['l-error'].textContent,'');
 // 食衣住行育樂
-const full={age:35,retire:65,end:90,inflation:0,assets:0,monthly:0,rate1:0,rate2:0,income:20000,food:600,living:15000,house:'rent',rent:15000,housePrice:15000000,houseAge:40,car1:1000000,car2:600000,carYears:10,edu:2000000,eduAge:45,eu:1,euCost:100000,asia:1,asiaCost:45000,travelEnd:80,dreams:[]};
+const full={age:35,retire:65,end:90,inflation:0,assets:0,monthly:0,rate1:0,rate2:0,income:20000,food:600,living:15000,house:'rent',rent:15000,housePrice:15000000,houseAge:40,loan:0,loanRate:2,loanYears:30,car1:1000000,car2:600000,carYears:10,edu:2000000,eduAge:45,eu:1,euCost:100000,asia:1,asiaCost:45000,travelEnd:80,dreams:[]};
 const needs=run('lifeNeeds('+JSON.stringify(full)+')');
 const nv=k=>needs.find(r=>r[0]===k)[2];
-assert.equal(nv('食'),600*30*12*25);
-assert.equal(nv('衣・生活'),15000*12*25);
-assert.equal(nv('住'),15000*12*25);
-assert.equal(nv('行'),(1000000+600000)/2*3);
+assert.equal(nv('食'),600*30*12*55);
+assert.equal(nv('衣・生活'),15000*12*55);
+assert.equal(nv('住'),15000*12*55);
+assert.equal(nv('行'),(1000000+600000)/2*6);
 assert.equal(nv('育'),2000000);
-assert.equal(nv('樂'),145000*15);
+assert.equal(nv('樂'),145000*45);
 const ev=run('lifeEvents('+JSON.stringify(full)+')');
-assert.equal(JSON.stringify(ev.filter(e=>e.kind==='car').map(e=>[e.age,e.amount])),'[[65,1000000],[75,800000],[85,600000]]');
-assert.equal(ev.filter(e=>e.kind==='travel').length,15);
+assert.equal(JSON.stringify(ev.filter(e=>e.kind==='car').map(e=>[e.age,e.amount])),'[[35,1000000],[45,920000],[55,840000],[65,760000],[75,680000],[85,600000]]');
+assert.equal(ev.filter(e=>e.kind==='travel').length,45);
 assert.equal(run('lifeNeeds('+JSON.stringify({...full,house:'buy'})+')').find(r=>r[0]==='住')[2],15000000);
+// 房貸：本息平均攤還；住＝自備款＋月還款×12×年限
+const pay=run('loanPay({loan:12000000,loanRate:2.4,loanYears:30})'),r=0.002;
+assert.ok(Math.abs(pay-12000000*r/(1-Math.pow(1+r,-360)))<1e-6);
+assert.equal(run('loanPay({loan:3600000,loanRate:0,loanYears:30})'),10000);
+const buy={...full,house:'buy',loan:12000000,loanRate:2.4,loanYears:30};
+assert.ok(Math.abs(run('lifeNeeds('+JSON.stringify(buy)+')').find(r=>r[0]==='住')[2]-(3000000+pay*12*30))<1e-3);
+const bev=run('lifeEvents('+JSON.stringify(buy)+')');
+assert.equal(bev.filter(e=>e.kind==='loan').length,30);assert.equal(bev.find(e=>e.kind==='house').amount,3000000);
+assert.equal(run('lifeEvents('+JSON.stringify({...buy,houseAge:70})+')').filter(e=>e.kind==='loan').length,20);
 // 含通膨：通膨 0 時兩欄相同；有通膨時食衣住為退休期每月逐月換算
 const nInf=run('lifeNeeds('+JSON.stringify({...full,inflation:2})+')');
 needs.forEach((r,i)=>assert.ok(Math.abs(r[2]-r[3])<1e-6));
-let mon=0;for(let k=361;k<=660;k++)mon+=Math.pow(1.02,k/12);
+let mon=0;for(let k=1;k<=660;k++)mon+=Math.pow(1.02,k/12);
 assert.ok(Math.abs(nInf.find(r=>r[0]==='食')[3]-600*30*mon)<1e-6);
 assert.ok(Math.abs(nInf.find(r=>r[0]==='育')[3]-2000000*Math.pow(1.02,10))<1e-6);
 // 收支比較：主動收入到退休為止，退休後支出平均就是每月所需被動收入（今日幣值）

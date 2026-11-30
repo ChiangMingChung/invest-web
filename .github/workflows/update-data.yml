@@ -1,0 +1,68 @@
+name: 每月更新基金資料
+
+on:
+  schedule:
+    # 每月 5、8、12、15、20 日台灣時間 09:00（UTC 01:00）
+    - cron: '0 1 5,8,12,15,20 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: data-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安裝套件
+        run: |
+          pip install pypdf requests playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 抓取資料
+        run: python scripts/update_data.py --report update-report.json
+
+      - name: 檢查並更新網站
+        id: publish
+        run: |
+          if git diff --quiet -- catalogue.json index.html; then
+            echo "result=none" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if ! node tests/smoke.cjs; then
+            git checkout -- catalogue.json index.html
+            echo "result=tests-failed" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "ChiangMingChung"
+          git config user.email "114204221+ChiangMingChung@users.noreply.github.com"
+          git add catalogue.json index.html
+          git commit -m "更新基金資料"
+          git push
+          echo "result=pushed" >> "$GITHUB_OUTPUT"
+
+      - name: 寄送通知
+        if: always()
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          FLAGS=""
+          if [ "$(TZ=Asia/Taipei date +%d)" = "20" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then FLAGS="$FLAGS --final"; fi
+          if [ "${{ steps.publish.outputs.result }}" = "pushed" ]; then FLAGS="$FLAGS --pushed"; fi
+          if [ "${{ steps.publish.outputs.result }}" = "tests-failed" ]; then FLAGS="$FLAGS --tests-failed"; fi
+          if [ ! -f update-report.json ]; then
+            echo '{"updated":[],"waiting":[],"warnings":[],"errors":[{"name":"更新程式","what":"執行","error":"程式執行失敗，請查看 GitHub Actions 執行紀錄"}]}' > update-report.json
+          fi
+          python scripts/notify.py update-report.json $FLAGS

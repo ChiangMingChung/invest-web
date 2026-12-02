@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>保單白話解說｜夢想實現計畫</title>
 <meta name="robots" content="noindex, nofollow">
@@ -475,7 +475,7 @@ body.brief .brief-note{display:block}
    var seen = false; try { seen = localStorage.getItem('pe-ios-hint') === '1' } catch (e) {}
    if (!seen) {
      var bar = document.createElement('div'); bar.className = 'ios-hint';
-     bar.innerHTML = '<span>想像 App 一樣使用？用 Safari 點下方 <b>分享</b> 圖示，再選「<b>加入主畫面</b>」。</span><button type="button" aria-label="關閉提示">×</button>';
+     bar.innerHTML = '<span>想要像 App 一樣使用？用 Safari 點下方 <b>分享</b> 圖示，再選「<b>加入主畫面</b>」。</span><button type="button" aria-label="關閉提示">×</button>';
      document.body.appendChild(bar);
      bar.querySelector('button').addEventListener('click', function(){ bar.remove(); try { localStorage.setItem('pe-ios-hint', '1') } catch (e) {} });
    }

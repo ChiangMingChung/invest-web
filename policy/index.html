@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>保單白話解說｜夢想實現計畫</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fbf9f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="保單解說">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--ink:#1d1f23;--dim:#6b6f76;--line:#e4ddcf;--gold:#b0812f;--gold-bg:#f6efe1;--bg:#fbf9f5;--card:#fff}
 *{box-sizing:border-box}
@@ -105,6 +112,11 @@ td.nil{color:#c9c2b4;font-weight:400}
 .term{border-bottom:1px dotted var(--gold);cursor:help;outline:none}
 .term:focus{background:var(--gold-bg)}
 #tip{position:fixed;z-index:50;display:none;max-width:280px;background:#2a2b2f;color:#fff;font-size:13px;line-height:1.6;padding:8px 11px;border-radius:4px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+/* App 提示 */
+.ios-hint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:#2a2b2f;color:#fff;font-size:13.5px;line-height:1.6;padding:10px 12px 10px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.ios-hint span{flex:1}
+.ios-hint button{background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+@media (display-mode: standalone){ .page{padding-top:calc(20px + env(safe-area-inset-top))} }
 /* 精簡版 */
 .tools-r{display:flex;align-items:center;gap:14px}
 .brief-t{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;color:var(--ink)}
@@ -137,14 +149,14 @@ body.brief .brief-note{display:block}
  table.sum td::before{content:attr(data-k);color:var(--dim);text-align:left;font-weight:400}
  .cards{grid-template-columns:1fr}.page{padding:22px 14px}}
 @page{size:A4;margin:13mm}
-@media print{#tip,.brief-t{display:none!important}.term{border:0}.cov{break-after:page}.track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gaps,.tile.gap,.gapx b,.gapx i,.gaps li b{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbl-wrap table{min-width:0}body{background:#fff;font-size:12.5px}.page{padding:0;max-width:none}.rows,.tools,.hint.screen{display:none}.card,.oneline,table{background:#fff}tr.tot td{background:#f6efe1}h1{margin-top:10px}h2{break-after:avoid;margin-top:22px}.card .amt{font-size:18px}.pol{break-before:page;margin-top:0;border-top:0;padding-top:0}}
+@media print{#tip,.brief-t,.ios-hint,#install{display:none!important}.term{border:0}.cov{break-after:page}.track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gaps,.tile.gap,.gapx b,.gapx i,.gaps li b{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbl-wrap table{min-width:0}body{background:#fff;font-size:12.5px}.page{padding:0;max-width:none}.rows,.tools,.hint.screen{display:none}.card,.oneline,table{background:#fff}tr.tot td{background:#f6efe1}h1{margin-top:10px}h2{break-after:avoid;margin-top:22px}.card .amt{font-size:18px}.pol{break-before:page;margin-top:0;border-top:0;padding-top:0}}
 </style></head><body><div class="page">
 
 <div class="brand"><b>D<i>&amp;</i>P</b>夢想實現計畫・保單白話解說</div>
 
 <div class="rows" id="rows"></div>
 <p class="hint screen" id="prem-hint">身故、完全失能、祝壽金等項目會用到「年繳保費」計算，請填保單面頁上主約的年繳保費（不含附約）；沒填也能看其他項目。</p>
-<div class="tools"><button type="button" class="btn line" id="add">＋ 新增一張保單</button><span class="tools-r"><label class="brief-t"><input type="checkbox" id="brief"> 精簡版</label><button type="button" class="btn" onclick="window.print()">列印／存成 PDF</button></span></div>
+<div class="tools"><button type="button" class="btn line" id="add">＋ 新增一張保單</button><span class="tools-r"><button type="button" class="btn line" id="install" hidden>加到主畫面</button><label class="brief-t"><input type="checkbox" id="brief"> 精簡版</label><button type="button" class="btn" onclick="window.print()">列印／存成 PDF</button></span></div>
 
 <div id="out"></div>
 
@@ -448,6 +460,26 @@ body.brief .brief-note{display:block}
  window.addEventListener('scroll', function(){ if (tipFor) showTip(tipFor) }, { passive: true });
 
  $('brief').addEventListener('change', function(){ document.body.classList.toggle('brief', this.checked) });
+
+ /* App 化：離線使用與加到主畫面 */
+ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) });
+ }
+ var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+ var deferred = null;
+ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; if (!standalone) $('install').hidden = false });
+ $('install').addEventListener('click', function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('install').hidden = true }) });
+ window.addEventListener('appinstalled', function(){ $('install').hidden = true });
+ var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+ if (isIOS && !standalone) {
+   var seen = false; try { seen = localStorage.getItem('pe-ios-hint') === '1' } catch (e) {}
+   if (!seen) {
+     var bar = document.createElement('div'); bar.className = 'ios-hint';
+     bar.innerHTML = '<span>想像 App 一樣使用？用 Safari 點下方 <b>分享</b> 圖示，再選「<b>加入主畫面</b>」。</span><button type="button" aria-label="關閉提示">×</button>';
+     document.body.appendChild(bar);
+     bar.querySelector('button').addEventListener('click', function(){ bar.remove(); try { localStorage.setItem('pe-ios-hint', '1') } catch (e) {} });
+   }
+ }
  function today(){var d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
 
  $('add').addEventListener('click', function(){ var rs = $('rows').querySelectorAll('.pick'); addRow(rs[rs.length-1]); });

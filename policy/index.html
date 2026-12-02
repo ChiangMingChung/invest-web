@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保單白話解說｜夢想實現計畫</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1d1f23;--dim:#6b6f76;--line:#e4ddcf;--gold:#b0812f;--gold-bg:#f6efe1;--bg:#fbf9f5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:15px}
+.page{max-width:920px;margin:0 auto;padding:32px 24px 56px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.brand b{display:inline-block;border:1px solid var(--gold);color:var(--ink);padding:2px 7px;font-family:Georgia,serif;letter-spacing:0}
+.brand b i{color:var(--gold)}
+/* 輸入區 */
+.rows{margin:18px 0 8px;display:grid;gap:10px}
+.pick{background:var(--card);border:1px solid var(--line);padding:14px 18px 16px;display:grid;grid-template-columns:.8fr 2.3fr .7fr .85fr .65fr 34px;gap:10px 12px;align-items:end}
+.pick .no{grid-column:1/-1;font-size:12.5px;letter-spacing:.15em;color:var(--gold);margin-bottom:-4px}
+.pick label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.pick select,.pick input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px}
+.pick select:focus,.pick input:focus{outline:2px solid var(--gold-bg);border-color:var(--gold)}
+.pick .unit{position:relative}
+.pick .unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px;pointer-events:none}
+.pick .unit input{padding-right:34px}
+.ext{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding-top:10px;border-top:1px dashed var(--line)}
+.ext>div{flex:1 1 200px;max-width:260px}
+.xchk{display:flex !important;align-items:center;gap:8px;font-size:14px !important;color:var(--ink) !important;padding:8px 0;cursor:pointer}
+.xchk input{width:auto !important;accent-color:var(--gold)}
+table.ref{min-width:0 !important}
+.del{width:34px;height:40px;border:1px solid var(--line);background:#fff;color:var(--dim);cursor:pointer;font-size:18px;border-radius:2px}
+.del:hover{color:#b3472d;border-color:#e3b4a6}
+.del[disabled]{visibility:hidden}
+.hint{font-size:12.5px;color:var(--dim);margin:6px 2px 0}
+.tools{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;background:var(--gold);color:#fff;border:1px solid var(--gold);padding:8px 22px;cursor:pointer;letter-spacing:.1em;border-radius:2px}
+.btn:hover{filter:brightness(1.07)}
+.btn.line{background:#fff;color:var(--gold)}
+/* 解說內容 */
+h1{font-size:25px;margin:26px 0 2px;letter-spacing:.03em}
+.co{color:var(--dim);margin:0;font-size:14px}
+h2{font-size:17px;margin:30px 0 12px;padding-left:10px;border-left:3px solid var(--gold)}
+.pol{margin-top:44px;padding-top:22px;border-top:2px solid var(--gold)}
+.pol-tag{font-size:12.5px;letter-spacing:.15em;color:var(--gold)}
+.pol h1{margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4efe4;font-weight:500;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num{font-weight:500}
+tr.tot td{background:var(--gold-bg);font-weight:500}
+td.hl{color:var(--gold)}
+td small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-wrap table{min-width:600px}
+table.ov td:nth-child(3){min-width:150px}
+table.tot-t td:first-child{min-width:190px}
+table.tot-t th,table.tot-t td{padding:8px 8px}
+.oneline{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 18px;font-size:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px 16px;break-inside:avoid}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{color:var(--dim);font-weight:400;font-size:12px;white-space:nowrap}
+.card .amt{font-size:21px;color:var(--gold);font-weight:500;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.card p{margin:4px 0;font-size:14px}
+.card .k{color:var(--dim);font-size:12.5px;margin-right:4px}
+.card .eg{color:var(--dim)}
+ul.list{margin:0;padding-left:1.3em}
+ul.list li{margin:5px 0}
+ul.list li small{color:var(--dim);white-space:nowrap}
+.warn{background:var(--gold-bg);border:1px solid #ead9b4;padding:10px 14px;font-size:13.5px}
+.src{font-size:13px;color:var(--dim);word-break:break-all}
+.legal{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.empty{color:var(--dim);padding:40px 0;text-align:center}
+@media (max-width:760px){
+ .pick{grid-template-columns:1fr 1fr}.pick .wide{grid-column:1/-1}.pick .del-cell{grid-column:2;justify-self:end}
+ table.sum,table.sum tbody,table.sum tr,table.sum td{display:block;width:100%}table.sum tr:first-child{display:none}
+ table.sum td{border-top:0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.sum tr:nth-child(2) td:first-child{border-top:1px solid var(--line)}
+ table.sum td::before{content:attr(data-k);color:var(--dim);text-align:left;font-weight:400}
+ .cards{grid-template-columns:1fr}.page{padding:22px 14px}}
+@page{size:A4;margin:13mm}
+@media print{.tbl-wrap table{min-width:0}body{background:#fff;font-size:12.5px}.page{padding:0;max-width:none}.rows,.tools,.hint.screen{display:none}.card,.oneline,table{background:#fff}tr.tot td{background:#f6efe1}h1{margin-top:10px}h2{break-after:avoid;margin-top:22px}.card .amt{font-size:18px}.pol{break-before:page;margin-top:0;border-top:0;padding-top:0}}
+</style></head><body><div class="page">
+
+<div class="brand"><b>D<i>&amp;</i>P</b>夢想實現計畫・保單白話解說</div>
+
+<div class="rows" id="rows"></div>
+<p class="hint screen" id="prem-hint">身故、完全失能、祝壽金等項目會用到「年繳保費」計算，請填保單面頁上主約的年繳保費（不含附約）；沒填也能看其他項目。</p>
+<div class="tools"><button type="button" class="btn line" id="add">＋ 新增一張保單</button><button type="button" class="btn" onclick="window.print()">列印／存成 PDF</button></div>
+
+<div id="out"></div>
+
+</div>
+<script src="products.js"></script>
+<script src="products-cancer.js"></script>
+<script src="products-accident.js"></script>
+<script src="products-medical.js"></script>
+<script src="products-life.js"></script>
+<script>
+(function(){
+ var P = window.PRODUCTS || [], $ = function(id){return document.getElementById(id)};
+ var nf = function(n){return 'NT$ ' + Math.round(n).toLocaleString('en-US')};
+ var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ /* 合計表的共通事件（新商品的 events() 請用這些代號；需要新事件就在這裡加） */
+ var EVENTS = [
+   ['cancer_early','初期癌症（例如原位癌）'],
+   ['cancer_mild','輕度癌症（例如第一期乳癌）'],
+   ['cancer_severe','重度癌症'],
+   ['cancer_specific','特定癌症（肺、肝、胃等，依各保單定義）'],
+   ['cancer_yearly','重度癌症持續治療，每年再領'],
+   ['med_hosp5','生病住院 5 天（日額型）'],
+   ['med_surg','住院開刀一次（例：腹腔鏡膽囊切除）'],
+   ['med_stent','心導管放支架（特定處置）'],
+   ['med_room5','病房費差額 5 天（實支實付，最高）'],
+   ['med_misc','住院醫療雜費（實支實付，每次最高）'],
+   ['med_opsurg','門診手術一次（最高）'],
+   ['major_ill','重大傷病（拿到健保重大傷病卡，例：洗腎、中風）'],
+   ['acc_death','意外身故'],
+   ['acc_transit','搭公車、火車、捷運時意外身故'],
+   ['acc_disab','意外重度失能（第 1 級，例如雙眼失明）'],
+   ['acc_fracture','意外骨折沒住院（例：手腕橈骨完全骨折）'],
+   ['acc_hosp','意外住院 5 天'],
+   ['acc_med','意外醫療費用（實支實付，每次最高）'],
+   ['death','身故（任何原因）'],
+   ['disability','完全失能（任何原因）']
+ ];
+ /* 這些事件沒有專屬給付時，沿用涵蓋它的一般給付（例如意外身故也算身故） */
+ var FALLBACK = { cancer_severe:'major_ill', cancer_specific:'cancer_severe', acc_death:'death', acc_transit:'acc_death', acc_disab:'disability' };
+
+ var companies = [];
+ P.forEach(function(p){ if (companies.indexOf(p.company) < 0) companies.push(p.company) });
+ function coOptions(sel){
+   return companies.map(function(c){
+     var a = P.filter(function(p){return p.company===c && p.companyAlias})[0];
+     return '<option value="'+esc(c)+'"'+(c===sel?' selected':'')+(a?' title="'+esc(a.companyAlias)+'"':'')+'>'+esc(c)+'</option>';
+   }).join('');
+ }
+ function prodOptions(co, sel){
+   var groups = [], by = {};
+   P.forEach(function(p,i){ if (p.company!==co) return; var g = p.type.replace(/（.*$/,''); if (!by[g]){ by[g] = []; groups.push(g) } by[g].push(i) });
+   return groups.map(function(g){
+     return '<optgroup label="'+esc(g)+'">' + by[g].map(function(i){ var p = P[i]; return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(p.name)+'（'+esc(p.code)+'）</option>' }).join('') + '</optgroup>';
+   }).join('');
+ }
+ function sumText(p, o){
+   if (p.noSum) return (o.x && o.x.plan ? o.x.plan + ' 計劃' : '依計劃');
+   return (p.sumField ? p.sumField.label.replace(/（.*）/, '') + ' ' : '') + nf(o.sum);
+ }
+ function payText(x){ return x.payYears ? x.payYears + ' 年' : (x.o.x && x.o.x.pay) ? x.o.x.pay + ' 年' : (x.p.payLabel || '依保單') }
+
+ var seq = 0;
+ function addRow(copyFrom){
+   if (!P.length) return;
+   var id = ++seq, co = copyFrom ? copyFrom.querySelector('.f-co').value : companies[0];
+   var div = document.createElement('form');
+   div.className = 'pick'; div.setAttribute('onsubmit','return false');
+   div.innerHTML = '<div class="no"></div>'
+     + '<div class="wide"><label for="co'+id+'">保險公司</label><select class="f-co" id="co'+id+'">'+coOptions(co)+'</select></div>'
+     + '<div class="wide"><label for="pr'+id+'">商品</label><select class="f-prod" id="pr'+id+'"></select></div>'
+     + '<div class="sum-cell"><label for="su'+id+'" class="sum-l">保額</label><div class="unit"><input class="f-sum" id="su'+id+'" type="number" min="0" step="1" inputmode="decimal"><span class="sum-u">萬</span></div></div>'
+     + '<div><label for="pm'+id+'">主約年繳保費</label><div class="unit"><input class="f-prem" id="pm'+id+'" type="number" min="0" step="100" inputmode="numeric" placeholder="選填"><span>元</span></div></div>'
+     + '<div><label for="yr'+id+'">目前第幾年</label><div class="unit"><input class="f-year" id="yr'+id+'" type="number" min="1" max="90" step="1" inputmode="numeric"><span>年</span></div></div>'
+     + '<div class="del-cell"><button type="button" class="del" aria-label="刪除這張保單" title="刪除這張保單">×</button></div>'
+     + '<div class="ext"></div>';
+   $('rows').appendChild(div);
+   var prod = div.querySelector('.f-prod');
+   function fillProd(){ var first = P.findIndex(function(p){return p.company===div.querySelector('.f-co').value}); prod.innerHTML = prodOptions(div.querySelector('.f-co').value, first); defaults(); }
+   function defaults(){
+     var p = P[+prod.value]; if (!p) return;
+     var sf = p.sumField || { label:'保額', unit:'萬' };
+     div.querySelector('.sum-l').textContent = sf.label; div.querySelector('.sum-u').textContent = sf.unit;
+     div.querySelector('.sum-cell').style.visibility = p.noSum ? 'hidden' : '';
+     div.querySelector('.f-sum').value = p.defaults.sumWan; div.querySelector('.f-year').value = p.defaults.year; div.querySelector('.f-prem').value = '';
+     var ext = div.querySelector('.ext');
+     ext.innerHTML = (p.extra || []).map(function(e,j){
+       var fid = 'x'+id+'_'+j;
+       if (e.type === 'select') return '<div><label for="'+fid+'">'+esc(e.label)+'</label><select class="f-x" data-k="'+e.k+'" id="'+fid+'">' + e.options.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+esc(e.suffix || ' 計劃')+'</option>'}).join('') + '</select></div>';
+       return e.type === 'check'
+         ? '<label class="xchk"><input type="checkbox" class="f-x" data-k="'+e.k+'" id="'+fid+'"> '+esc(e.label)+'</label>'
+         : '<div><label for="'+fid+'">'+esc(e.label)+'</label><div class="unit"><input class="f-x" data-k="'+e.k+'" id="'+fid+'" type="number" min="0" step="'+(e.step||1)+'" placeholder="沒有就留空"><span>'+esc(e.unit||'')+'</span></div></div>';
+     }).join('');
+     ext.style.display = (p.extra && p.extra.length) ? '' : 'none';
+     ext.querySelectorAll('input,select').forEach(function(i){ i.addEventListener('input', render); i.addEventListener('change', render) });
+     render();
+   }
+   div.querySelector('.f-co').addEventListener('change', fillProd);
+   prod.addEventListener('change', defaults);
+   div.querySelectorAll('input').forEach(function(i){ i.addEventListener('input', render) });
+   div.querySelector('.del').addEventListener('click', function(){ div.remove(); render(); });
+   fillProd();
+ }
+
+ function readRows(){
+   return Array.prototype.map.call($('rows').querySelectorAll('.pick'), function(r){
+     var p = P[+r.querySelector('.f-prod').value];
+     var sum = Math.max(0, +r.querySelector('.f-sum').value || 0) * ((p.sumField && p.sumField.mult) || 10000);
+     var prem = Math.max(0, +r.querySelector('.f-prem').value || 0);
+     var year = Math.max(1, Math.floor(+r.querySelector('.f-year').value || 1));
+     var x = {};
+     r.querySelectorAll('.f-x').forEach(function(i){ x[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.tagName === 'SELECT' ? i.value : Math.max(0, +i.value || 0) });
+     var c = p.calc({sum:sum, premium:prem, year:year, payYears:p.defaults.payYears, x:x});
+     return { p:p, o:{c:c, f:nf, sum:sum, year:year, premium:prem, x:x}, payYears:p.defaults.payYears };
+   });
+ }
+
+ function render(){
+   var rows = $('rows').querySelectorAll('.pick'), multi = rows.length > 1;
+   rows.forEach(function(r,i){ r.querySelector('.no').textContent = multi ? '保單 ' + (i+1) : ''; r.querySelector('.del').disabled = !multi; r.querySelector('.no').style.display = multi ? '' : 'none'; });
+   if (!P.length){ $('out').innerHTML = '<p class="empty">資料庫裡還沒有商品。</p>'; return }
+   var list = readRows(), h = '';
+   if (multi) h += overview(list);
+   list.forEach(function(x,i){ h += policy(x, multi ? i+1 : 0) });
+   h += '<div class="legal">本解說依保單資料與保險公司公開之條款整理，僅協助理解保障內容，實際保障範圍、給付金額與理賠結果，以保險公司核定及保單條款為準。</div>';
+   $('out').innerHTML = h;
+ }
+
+ function overview(list){
+   var h = '<h1>保單總覽</h1><p class="co">共 '+list.length+' 張保單・整理日期 '+today()+'</p>';
+   var premKnown = list.every(function(x){return x.o.premium}), premSum = list.reduce(function(a,x){return a + x.o.premium},0);
+   h += '<h2>手上的保單</h2><div class="tbl-wrap"><table class="ov"><tr><th></th><th>公司</th><th>商品</th><th class="num">保額</th><th class="num">年繳保費</th><th>繳費</th><th>目前</th></tr>'
+     + list.map(function(x,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(x.p.company)+'</td><td>'+esc(x.p.name)+'<small>'+esc(x.p.type)+'</small></td><td class="num">'+esc(sumText(x.p, x.o))+'</td><td class="num">'+(x.o.premium?nf(x.o.premium):'未填')+'</td><td>'+esc(payText(x))+'</td><td>第 '+x.o.year+' 年</td></tr>' }).join('')
+     + '<tr class="tot"><td></td><td colspan="3">每年保費合計</td><td class="num">'+(premSum?nf(premSum):'—')+(premKnown||!premSum?'':'<small>有保單未填保費</small>')+'</td><td colspan="2"></td></tr></table></div>';
+   // 合計表
+   var evs = list.map(function(x){ var m = {}; (x.p.events ? x.p.events(x.o) : []).forEach(function(e){ m[e.key] = e }); return m });
+   var used = EVENTS.filter(function(E){ return evs.some(function(m){return m[E[0]]}) });
+   evs.forEach(function(m){ for (var k in FALLBACK) if (!m[k] && m[FALLBACK[k]]) m[k] = m[FALLBACK[k]] });
+   var head = '<tr><th>如果發生</th>' + list.map(function(x,i){return '<th class="num">保單 '+(i+1)+'</th>'}).join('') + '<th class="num">合計</th></tr>';
+   var body = used.map(function(E){
+     var tot = 0, min = false, pending = false;
+     var cells = evs.map(function(m){
+       var e = m[E[0]];
+       if (!e) return '<td class="num">—<small>不賠</small></td>';
+       if (e.amt == null){ pending = true; return '<td class="num">—<small>需填保費</small></td>'; }
+       tot += e.amt; if (e.min) min = true;
+       return '<td class="num">'+(e.min?'至少 ':'')+nf(e.amt)+(e.note?'<small>'+esc(e.note)+'</small>':'')+'</td>';
+     }).join('');
+     return '<tr><td>'+esc(E[1])+'</td>'+cells+'<td class="num hl">'+(tot?(min?'至少 ':'')+nf(tot):'—')+(pending?'<small>另有保單需填保費</small>':'')+'</td></tr>';
+   }).join('');
+   h += '<h2>同一件事發生時，合計大約賠多少</h2><div class="tbl-wrap"><table class="tot-t">'+head+body+'</table></div>';
+   if (list.length > 4) h += '<p class="hint screen">保單較多時，表格可以左右滑動查看「合計」欄。</p>';
+   h += '<p class="hint">「—」表示該保單沒有這項給付。各保單的詳細條件與不賠的情況，請看下方逐張解說。</p>';
+   return h;
+ }
+
+ function policy(x, no){
+   var p = x.p, o = x.o, h = '';
+   h += no ? '<section class="pol"><div class="pol-tag">保單 '+no+'</div>' : '<section>';
+   h += '<h1>'+esc(p.name)+'</h1><p class="co">'+esc(p.company)+(p.companyAlias?'（'+esc(p.companyAlias)+'）':'')+'・'+esc(p.type)+(no?'':'・整理日期 '+today())+'</p>';
+   h += '<h2>保單摘要</h2><table class="sum"><tr><th>商品</th><th>保額</th><th>繳費年期</th><th>保障到</th><th>主約年繳保費</th><th>目前</th></tr>'
+      + '<tr><td data-k="商品">'+esc(p.name)+'（'+esc(p.code)+'）</td><td data-k="保額" class="num">'+esc(sumText(p, o))+'</td><td data-k="繳費年期">'+esc(payText(x))+'</td><td data-k="保障到">'+esc(p.coverTo||'—')+'</td><td data-k="主約年繳保費" class="num">'+(o.premium?nf(o.premium):'未填')+'</td><td data-k="目前">第 '+o.year+' 年</td></tr></table>';
+   h += '<h2>一句話看懂這張保單</h2><div class="oneline">'+esc(p.oneLine(o))+'</div>';
+   h += '<h2>什麼情況會賠、賠多少</h2><div class="cards">' + p.benefits(o).map(function(b){
+     return '<div class="card"><h3>'+esc(b.name)+'<small>'+esc(b.art)+'</small></h3><div class="amt">'+esc(b.amt)+'</div>'
+       + '<p><span class="k">什麼時候賠</span>'+esc(b.when)+'</p><p><span class="k">怎麼算</span>'+esc(b.how)+'</p>'
+       + (b.eg?'<p class="eg">例：'+esc(b.eg)+'</p>':'') + '</div>';
+   }).join('') + '</div>';
+   if (!o.premium && p.needsPremium) h += '<p class="hint">※ '+esc(p.needsPremium)+'</p>';
+   (p.tables ? p.tables(o) : []).forEach(function(t){
+     h += '<h2>'+esc(t.h)+'</h2><div class="tbl-wrap"><table class="ref"><tr>' + t.head.map(function(c,i){return '<th'+(i>=t.head.length-2&&i>0?' class="num"':'')+'>'+esc(c)+'</th>'}).join('') + '</tr>'
+       + t.rows.map(function(r){ return '<tr>' + r.map(function(c,i){return '<td'+(i>=r.length-2&&i>0?' class="num"':'')+'>'+esc(c)+'</td>'}).join('') + '</tr>' }).join('') + '</table></div>'
+       + (t.note ? '<p class="hint">'+esc(t.note)+'</p>' : '');
+   });
+   h += '<h2>如果發生這些事，大約賠多少</h2><table><tr><th>情境</th><th>會賠的項目</th><th class="num">金額</th></tr>' + p.scenarios(o).map(function(s){
+     return '<tr><td>'+esc(s.s)+'</td><td>'+esc(s.items)+'</td><td class="num">'+esc(s.amt)+'</td></tr>';
+   }).join('') + '</table>';
+   h += '<h2>這些情況不會賠</h2><ul class="list">' + p.exclusions.map(function(e){return '<li>'+esc(e[0])+' <small>'+esc(e[1])+'</small></li>'}).join('') + '</ul>';
+   h += '<h2>要注意的事</h2><ul class="list">' + p.notes.map(function(e){return '<li>'+esc(e[0])+' <small>'+esc(e[1])+'</small></li>'}).join('') + '</ul>';
+   if (p.unclear && p.unclear.length) h += '<h2>需要向保險公司確認</h2><div class="warn"><ul class="list">' + p.unclear.map(function(u){return '<li>'+esc(u)+'</li>'}).join('') + '</ul></div>';
+   h += '<h2>條款來源</h2><p class="src">'+esc(p.source)+'・'+esc(p.code)+' '+esc(p.version)+'<br>'+esc(p.approval)+'<br>條款會改版，請以保單所附條款為準。</p>';
+   return h + '</section>';
+ }
+ function today(){var d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
+
+ $('add').addEventListener('click', function(){ var rs = $('rows').querySelectorAll('.pick'); addRow(rs[rs.length-1]); });
+ addRow();
+})();
+</script>
+</body></html>

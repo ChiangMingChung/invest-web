@@ -141,15 +141,18 @@ function ihiProduct(code, typ, age, approval) {
     name: '珍愛醫靠住院醫療健康保險（' + typ + ' 型）', code: code, version: '第二版', approval: approval,
     source: '玉山人壽官網條款 ' + code + '.pdf', type: '醫療險（終身）', coverTo: '105 歲', payLabel: '依保單',
     noSum: true, defaults: { sumWan: 0, payYears: null, year: 1 },
-    extra: [{ k: 'plan', label: '投保計劃', type: 'select', options: ['A', 'B', 'C'] }, { k: 'age', label: '被保險人目前年齡', unit: '歲', step: 1 }],
+    endAge: 105,
+    extra: [{ k: 'plan', label: '投保計劃', type: 'select', options: ['A', 'B', 'C'] }],
     needsPremium: '身故、祝壽保險金以「已繳保費總和 × 1.02」減去已領醫療保險金計算，需要填年繳保費。',
     oneLine: function (o) {
       var c = o.c;
-      return '這是終身醫療險（' + c.plan + ' 計劃）：' + age + ' 歲前是日額型，住院每天賠 ' + o.f(c.D * 2) + '、開刀每次 ' + o.f(c.D * 5) + '；' + age + ' 歲後改成實支實付（雜費每次最高 ' + o.f(c.M) + '）或日額 ' + o.f(c.D) + ' 二選一。醫療給付一輩子最多 ' + o.f(c.D * 3600) + '。沒有解約金。';
+      var now = !c.known ? '' : c.late ? '被保險人 ' + c.age + ' 歲，目前適用「實支實付或日額二選一」。' : '被保險人 ' + c.age + ' 歲，目前適用日額型給付，' + age + ' 歲後會轉成實支實付。';
+      return now + '這是終身醫療險（' + c.plan + ' 計劃）：' + age + ' 歲前是日額型，住院每天賠 ' + o.f(c.D * 2) + '、開刀每次 ' + o.f(c.D * 5) + '；' + age + ' 歲後改成實支實付（雜費每次最高 ' + o.f(c.M) + '）或日額 ' + o.f(c.D) + ' 二選一。醫療給付一輩子最多 ' + o.f(c.D * 3600) + '。沒有解約金。';
     },
     calc: function (inp) {
       var x = inp.x || {}, plan = x.plan || 'A', D = IHI_D[plan], P = inp.premium, y = inp.year, n = inp.payYears;
-      return { plan: plan, D: D, M: IHI_M[plan], late: x.age >= age, age: x.age, death: P ? Math.min(y, n || y) * P * 1.02 : null };
+      var known = inp.age != null;
+      return { plan: plan, D: D, M: IHI_M[plan], known: known, late: known && inp.age >= age, age: inp.age, death: P ? Math.min(y, n || y) * P * 1.02 : null };
     },
     benefits: function (o) {
       var c = o.c, f = o.f, D = c.D, b = [];
@@ -157,6 +160,12 @@ function ihiProduct(code, typ, age, approval) {
       b.push({ name: age + ' 歲前：加護病房、燒燙傷中心', art: '第 13 條', amt: '每天加 ' + f(D * 2), when: '醫師診斷必須住加護病房或燒燙傷中心。', how: '天數 × 日額 2 倍，加在住院保險金之外，同一次住院最多 30 天。', eg: '' });
       b.push({ name: age + ' 歲前：手術、特定處置', art: '第 15～18 條', amt: '住院 ' + f(D * 5) + '／門診 ' + f(D), when: '健保手術項目，或條款附表二的特定處置。', how: '住院中開刀或處置：日額 × 5；門診開刀或處置：日額 × 1。同一位置多項只賠一次。', eg: '' });
       b.push({ name: age + ' 歲後：實支實付或日額', art: '第 19～23 條', amt: '雜費最高 ' + f(c.M), when: '用健保身分住院或門診手術。', how: '住院時二選一：①實支實付——病房費差額每天最高 ' + f(D) + '＋住院雜費每次最高 ' + f(c.M) + '；②日額——每天 ' + f(D) + '。門診手術、門診特定處置自費部分每次最高 NT$ 20,000。', eg: '' });
+      if (c.known) b.forEach(function (x, i) {
+        var pre = i < 3;
+        if (c.late) { x.state = pre ? 'past' : 'now'; if (pre) x.stateText = '已過 ' + age + ' 歲，不適用'; }
+        else { x.state = pre ? 'now' : 'later'; if (!pre) x.stateText = age + ' 歲後才適用'; }
+      });
+      if (c.known && c.late) b = b.slice(3).concat(b.slice(0, 3));   // 目前適用的放前面
       b.push({ name: '身故／活到 105 歲', art: '第 27、28 條', amt: c.death == null ? '依保費計算' : '約 ' + f(c.death) + ' 減已領醫療金',
         when: '被保險人過世，或活到 105 歲。', how: '已繳保費總和 × 1.02，減去已領的醫療保險金（最低為 0）。未滿 15 歲過世退還保費加利息。', eg: '' });
       return b;

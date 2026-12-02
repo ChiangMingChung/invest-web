@@ -2,7 +2,7 @@
 
 /* ===== 好平安終身保險（HPA6） ===== */
 PRODUCTS.push({
-  id: 'esun-hpa6', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-hpa6', endAge: 105, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '好平安終身保險', code: 'HPA6', version: '第六版',
   approval: '112/04/06 三品字第00079號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 HPA6.pdf', type: '意外險（終身・還本）', coverTo: '105 歲', payLabel: '6 或 20 年',
@@ -15,7 +15,8 @@ PRODUCTS.push({
   },
   calc: function (inp) {
     var x = inp.x || {}, pay = +(x.pay || 20), life = pay === 6 ? 20 : 25, P = inp.premium, y = inp.year;
-    return { pay: pay, lifeYears: life, inLife: y <= life, total: P ? Math.min(y, pay) * P : null, maturity: P ? pay * P : null };
+    return { pay: pay, lifeYears: life, inLife: y <= life, total: P ? Math.min(y, pay) * P : null, maturity: P ? pay * P : null,
+      over80: inp.age != null && inp.age > 80, ageKnown: inp.age != null };
   },
   benefits: function (o) {
     var c = o.c, f = o.f, S = o.sum;
@@ -29,7 +30,8 @@ PRODUCTS.push({
       { name: '滿期保險金', art: '第 19 條', amt: c.maturity == null ? '已繳保費總和' : f(c.maturity),
         when: '第 ' + c.lifeYears + ' 年底還活著。', how: '給付已繳保費總和；之後意外保障繼續到 105 歲。', eg: '' },
       { name: '意外住院、加護病房、手術', art: '第 23～26 條', amt: '每天 ' + f(S / 1000),
-        when: '80 歲前，意外事故後 180 天內住院。', how: '住院每天保額的 0.1%、加護病房每天 0.2%（各最多 90 天）；住院開刀一次 0.3%；骨折沒住院依天數表每天 0.05%。醫療給付累計最多到保額。', eg: '車禍住院 5 天開刀——' + f(S * 0.005) + '＋' + f(S * 0.003) + '。' },
+        when: '80 歲前，意外事故後 180 天內住院。', how: '住院每天保額的 0.1%、加護病房每天 0.2%（各最多 90 天）；住院開刀一次 0.3%；骨折沒住院依天數表每天 0.05%。醫療給付累計最多到保額。', eg: '車禍住院 5 天開刀——' + f(S * 0.005) + '＋' + f(S * 0.003) + '。',
+        state: c.over80 ? 'past' : '', stateText: '超過 80 歲，不適用' },
       { name: '重大燒燙傷', art: '第 21 條', amt: f(S * 0.25), when: '意外造成重大燒燙傷，事故後 15 天仍生存。', how: '保額的 25%，只賠一次。', eg: '' }
     ];
   },
@@ -40,8 +42,8 @@ PRODUCTS.push({
       { key: 'acc_death', amt: extra == null ? null : S + extra, note: c.inLife ? '意外 ' + o.f(S) + '＋壽險（已繳保費）' : '一般意外' },
       { key: 'acc_transit', amt: extra == null ? null : S * 3 + extra, note: '大眾運輸 3 倍' + (c.inLife ? '＋壽險' : '') },
       { key: 'acc_disab', amt: S, note: '一般意外第 1 級' },
-      { key: 'acc_hosp', amt: S * 0.005, note: '每天保額 0.1%' },
-      { key: 'acc_fracture', amt: S * 0.0005 * 28, note: '28 天 × 0.05%' },
+      { key: 'acc_hosp', amt: c.over80 ? 0 : S * 0.005, note: '每天保額 0.1%' },
+      { key: 'acc_fracture', amt: c.over80 ? 0 : S * 0.0005 * 28, note: '28 天 × 0.05%' },
       { key: 'death', amt: c.inLife ? c.total : 0, note: c.inLife ? '壽險保障期間內' : '壽險期已過，疾病身故不賠' }
     ];
   },
@@ -73,7 +75,7 @@ PRODUCTS.push({
 var MAJOR_WHEN = '投保 30 天後（癌症 90 天後；意外不受限）第一次被診斷出健保公告的重大傷病，例如需積極治療的癌症、洗腎（尿毒症）、中風後遺症、重大器官移植、全身性紅斑性狼瘡、慢性精神病等，並且取得健保重大傷病證明，或區域醫院以上開立的診斷書與病歷摘要。';
 var MAJOR_EXCL_PRE = ['投保前就曾被診斷符合重大傷病、拿過重大傷病卡，或投保時正在申請重大傷病卡：保單自始無效，只退還保費。'];
 PRODUCTS.push({
-  id: 'esun-ikc6', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-ikc6', endAge: 100, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '愛關心重大傷病終身健康保險', code: 'IKC6', version: '第六版',
   approval: '111/05/31 三品字第00168號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 IKC6.pdf', type: '重大傷病險（終身）', coverTo: '100 歲', payLabel: '依保單',
@@ -131,7 +133,7 @@ PRODUCTS.push({
 
 /* ===== 新 Go 大心一年定期重大傷病附約（NGODCR5） ===== */
 PRODUCTS.push({
-  id: 'esun-ngodcr5', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-ngodcr5', endAge: 85, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '新 Go 大心一年定期重大傷病健康保險附約', code: 'NGODCR5', version: '第五版',
   approval: '110/07/21 三品字第00072號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 NGODCR5.pdf', type: '重大傷病險（附約・一年期）', coverTo: '85 歲（每年續保）', payLabel: '一年一期',
@@ -164,7 +166,7 @@ PRODUCTS.push({
 
 /* ===== 心守健康手術醫療終身（XSSI6） ===== */
 PRODUCTS.push({
-  id: 'esun-xssi6', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-xssi6', endAge: 105, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '心守健康手術醫療終身健康保險', code: 'XSSI6', version: '第六版',
   approval: '99/04/14 三品字第00043號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 XSSI6.pdf', type: '醫療險（終身・手術型）', coverTo: '105 歲', payLabel: '依保單',

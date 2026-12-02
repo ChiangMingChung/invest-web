@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
 .brand b i{color:var(--gold)}
 /* 輸入區 */
 .rows{margin:18px 0 8px;display:grid;gap:10px}
-.pick{background:var(--card);border:1px solid var(--line);padding:14px 18px 16px;display:grid;grid-template-columns:.8fr 2.3fr .7fr .85fr .65fr 34px;gap:10px 12px;align-items:end}
+.pick{background:var(--card);border:1px solid var(--line);padding:14px 18px 16px;display:grid;grid-template-columns:.8fr 2.1fr .7fr .85fr .65fr .7fr 34px;gap:10px 12px;align-items:end}
 .pick .no{grid-column:1/-1;font-size:12.5px;letter-spacing:.15em;color:var(--gold);margin-bottom:-4px}
 .pick label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
 .pick select,.pick input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px}
@@ -112,6 +112,16 @@ td.nil{color:#c9c2b4;font-weight:400}
 .term{border-bottom:1px dotted var(--gold);cursor:help;outline:none}
 .term:focus{background:var(--gold-bg)}
 #tip{position:fixed;z-index:50;display:none;max-width:280px;background:#2a2b2f;color:#fff;font-size:13px;line-height:1.6;padding:8px 11px;border-radius:4px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+/* 依年齡標示 */
+.card{position:relative}
+.st{display:inline-block;font-size:11.5px;letter-spacing:.06em;padding:1px 8px;border-radius:10px;margin-bottom:6px}
+.st.now{background:var(--gold);color:#fff}
+.st.later{background:#eee9df;color:var(--dim)}
+.st.past{background:#eee;color:#8a8a8a}
+.card.s-past{opacity:.55}
+.card.s-later{background:#fcfbf8}
+.ended{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 14px;background:#fdf6f5;border:1px solid #efd3cf;border-left:4px solid #a8261c;font-size:14px}
+.ended b{display:inline-grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;background:#a8261c;color:#fff;font-size:11.5px;margin-top:3px}
 /* App 提示 */
 .ios-hint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:#2a2b2f;color:#fff;font-size:13.5px;line-height:1.6;padding:10px 12px 10px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .ios-hint span{flex:1}
@@ -127,8 +137,8 @@ body.brief .brief-note{display:block}
 .legal{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
 @media (min-width:761px) and (max-width:1100px){
- .pick{grid-template-columns:1fr 1fr 1fr 34px}
- .pick .pr-cell{grid-column:span 3}
+ .pick{grid-template-columns:1fr 1fr 1fr 1fr 34px}
+ .pick .pr-cell{grid-column:span 4}
 }
 @media (max-width:760px){
  .bar-row{grid-template-columns:1fr auto;gap:4px 10px}
@@ -216,6 +226,7 @@ body.brief .brief-note{display:block}
    if (p.noSum) return (o.x && o.x.plan ? o.x.plan + ' 計劃' : '依計劃');
    return (p.sumField ? p.sumField.label.replace(/（.*）/, '') + ' ' : '') + nf(o.sum);
  }
+ function nowText(o){ return '第 ' + o.year + ' 年' + (o.age != null ? '・' + o.age + ' 歲' : '') }
  function payText(x){ return x.payYears ? x.payYears + ' 年' : (x.o.x && x.o.x.pay) ? x.o.x.pay + ' 年' : (x.p.payLabel || '依保單') }
 
  var seq = 0;
@@ -230,6 +241,7 @@ body.brief .brief-note{display:block}
      + '<div class="sum-cell"><label for="su'+id+'" class="sum-l">保額</label><div class="unit"><input class="f-sum" id="su'+id+'" type="number" min="0" step="1" inputmode="decimal"><span class="sum-u">萬</span></div></div>'
      + '<div><label for="pm'+id+'">主約年繳保費</label><div class="unit"><input class="f-prem" id="pm'+id+'" type="number" min="0" step="100" inputmode="numeric" placeholder="選填"><span>元</span></div></div>'
      + '<div><label for="yr'+id+'">目前第幾年</label><div class="unit"><input class="f-year" id="yr'+id+'" type="number" min="1" max="90" step="1" inputmode="numeric"><span>年</span></div></div>'
+     + '<div><label for="ag'+id+'">被保險人年齡</label><div class="unit"><input class="f-age" id="ag'+id+'" type="number" min="0" max="110" step="1" inputmode="numeric" placeholder="選填"><span>歲</span></div></div>'
      + '<div class="del-cell"><button type="button" class="del" aria-label="刪除這張保單" title="刪除這張保單">×</button></div>'
      + '<div class="ext"></div>';
    $('rows').appendChild(div);
@@ -268,8 +280,10 @@ body.brief .brief-note{display:block}
      var year = Math.max(1, Math.floor(+r.querySelector('.f-year').value || 1));
      var x = {};
      r.querySelectorAll('.f-x').forEach(function(i){ x[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.tagName === 'SELECT' ? i.value : Math.max(0, +i.value || 0) });
-     var c = p.calc({sum:sum, premium:prem, year:year, payYears:p.defaults.payYears, x:x});
-     return { p:p, o:{c:c, f:nf, sum:sum, year:year, premium:prem, x:x}, payYears:p.defaults.payYears };
+     var av = r.querySelector('.f-age').value, age = av === '' ? null : Math.max(0, Math.floor(+av));
+     var ended = age != null && p.endAge != null && age >= p.endAge;
+     var c = p.calc({sum:sum, premium:prem, year:year, payYears:p.defaults.payYears, x:x, age:age});
+     return { p:p, o:{c:c, f:nf, sum:sum, year:year, premium:prem, x:x, age:age, ended:ended}, payYears:p.defaults.payYears };
    });
  }
 
@@ -288,7 +302,7 @@ body.brief .brief-note{display:block}
 
  /* 依共通事件加總各張保單（沒有專屬給付時沿用 FALLBACK） */
  function totals(list){
-   var evs = list.map(function(x){ var m = {}; (x.p.events ? x.p.events(x.o) : []).forEach(function(e){ m[e.key] = e }); return m });
+   var evs = list.map(function(x){ var m = {}; if (!x.o.ended) (x.p.events ? x.p.events(x.o) : []).forEach(function(e){ m[e.key] = e }); return m });
    evs.forEach(function(m){ for (var k in FALLBACK) if (!m[k] && m[FALLBACK[k]]) m[k] = m[FALLBACK[k]] });
    var T = {};
    EVENTS.forEach(function(E){
@@ -348,7 +362,7 @@ body.brief .brief-note{display:block}
    var h = '<h1>保單總覽</h1><p class="co">共 '+list.length+' 張保單・整理日期 '+today()+'</p>';
    var premKnown = list.every(function(x){return x.o.premium}), premSum = list.reduce(function(a,x){return a + x.o.premium},0);
    h += '<h2>手上的保單</h2><div class="tbl-wrap"><table class="ov"><tr><th></th><th>公司</th><th>商品</th><th class="num">保額</th><th class="num">年繳保費</th><th>繳費</th><th>目前</th></tr>'
-     + list.map(function(x,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(x.p.company)+'</td><td>'+esc(x.p.name)+'<small>'+esc(x.p.type)+'</small></td><td class="num">'+esc(sumText(x.p, x.o))+'</td><td class="num">'+(x.o.premium?nf(x.o.premium):'未填')+'</td><td>'+esc(payText(x))+'</td><td>第 '+x.o.year+' 年</td></tr>' }).join('')
+     + list.map(function(x,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(x.p.company)+'</td><td>'+esc(x.p.name)+'<small>'+esc(x.p.type)+'</small></td><td class="num">'+esc(sumText(x.p, x.o))+'</td><td class="num">'+(x.o.premium?nf(x.o.premium):'未填')+'</td><td>'+esc(payText(x))+'</td><td>'+esc(nowText(x.o))+'</td></tr>' }).join('')
      + '<tr class="tot"><td></td><td colspan="3">每年保費合計</td><td class="num">'+(premSum?nf(premSum):'—')+(premKnown||!premSum?'':'<small>有保單未填保費</small>')+'</td><td colspan="2"></td></tr></table></div>';
    // 合計表
    var evs = tt.evs, T = tt.T;
@@ -375,10 +389,12 @@ body.brief .brief-note{display:block}
    h += no ? '<section class="pol"><div class="pol-tag">保單 '+no+'</div>' : '<section>';
    h += '<h1>'+esc(p.name)+'</h1><p class="co">'+esc(p.company)+(p.companyAlias?'（'+esc(p.companyAlias)+'）':'')+'・'+esc(p.type)+(no?'':'・整理日期 '+today())+'</p>';
    h += '<h2>保單摘要</h2><table class="sum"><tr><th>商品</th><th>保額</th><th>繳費年期</th><th>保障到</th><th>主約年繳保費</th><th>目前</th></tr>'
-      + '<tr><td data-k="商品">'+esc(p.name)+'（'+esc(p.code)+'）</td><td data-k="保額" class="num">'+esc(sumText(p, o))+'</td><td data-k="繳費年期">'+esc(payText(x))+'</td><td data-k="保障到">'+esc(p.coverTo||'—')+'</td><td data-k="主約年繳保費" class="num">'+(o.premium?nf(o.premium):'未填')+'</td><td data-k="目前">第 '+o.year+' 年</td></tr></table>';
+      + '<tr><td data-k="商品">'+esc(p.name)+'（'+esc(p.code)+'）</td><td data-k="保額" class="num">'+esc(sumText(p, o))+'</td><td data-k="繳費年期">'+esc(payText(x))+'</td><td data-k="保障到">'+esc(p.coverTo||'—')+'</td><td data-k="主約年繳保費" class="num">'+(o.premium?nf(o.premium):'未填')+'</td><td data-k="目前">'+esc(nowText(o))+'</td></tr></table>';
+   if (o.ended) h += '<div class="ended"><b aria-hidden="true">!</b>被保險人 '+o.age+' 歲，這張保單在 '+p.endAge+' 歲的保單週年日已經終止，不列入保障總覽與合計。以下內容僅供參考。</div>';
    h += '<h2>一句話看懂這張保單</h2><div class="oneline">'+esc(p.oneLine(o))+'</div>';
    h += '<h2>什麼情況會賠、賠多少</h2><div class="cards">' + p.benefits(o).map(function(b){
-     return '<div class="card"><h3>'+esc(b.name)+'<small>'+esc(b.art)+'</small></h3><div class="amt">'+esc(b.amt)+'</div>'
+     var st = b.state === 'now' ? '<span class="st now">目前適用</span>' : b.state === 'later' ? '<span class="st later">'+esc(b.stateText||'之後才適用')+'</span>' : b.state === 'past' ? '<span class="st past">'+esc(b.stateText||'已不適用')+'</span>' : '';
+     return '<div class="card'+(b.state?' s-'+b.state:'')+'">'+st+'<h3>'+esc(b.name)+'<small>'+esc(b.art)+'</small></h3><div class="amt">'+esc(b.amt)+'</div>'
        + '<p><span class="k">什麼時候賠</span>'+esc(b.when)+'</p><p><span class="k">怎麼算</span>'+esc(b.how)+'</p>'
        + (b.eg?'<p class="eg">例：'+esc(b.eg)+'</p>':'') + '</div>';
    }).join('') + '</div>';

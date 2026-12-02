@@ -5,7 +5,7 @@
  */
 window.PRODUCTS = [
 {
-  id: 'esun-cac9',
+  id: 'esun-cac9', endAge: 105,
   company: '玉山人壽',
   companyAlias: '原三商美邦人壽',
   name: '守安康防癌終身健康保險',

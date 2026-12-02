@@ -2,7 +2,7 @@
 
 /* ===== 增安康防癌終身（ZAC1） ===== */
 PRODUCTS.push({
-  id: 'esun-zac1', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-zac1', endAge: 105, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '增安康防癌終身健康保險', code: 'ZAC1', version: '第一版',
   approval: '114/12/04 三品字第1140000182號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 ZAC1.pdf', type: '防癌險（終身）', coverTo: '105 歲', payLabel: '依保單',
@@ -70,7 +70,7 @@ PRODUCTS.push({
 
 /* ===== 祥安康防癌定期（YAC2） ===== */
 PRODUCTS.push({
-  id: 'esun-yac2', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-yac2', endAge: 85, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: '祥安康防癌定期健康保險', code: 'YAC2', version: '第二版',
   approval: '112/06/30 三品字第00106號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 YAC2.pdf', type: '防癌險（定期）', coverTo: '85 歲', payLabel: '依保單',
@@ -192,7 +192,7 @@ PRODUCTS.push({
 
 /* ===== Go 福康一年定期防癌附約（GOFCR5） ===== */
 PRODUCTS.push({
-  id: 'esun-gofcr5', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-gofcr5', endAge: 85, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: 'Go 福康一年定期防癌健康保險附約', code: 'GOFCR5', version: '第五版',
   approval: '109/01/20 三品字第00028號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 GOFCR5.pdf', type: '防癌險（附約・一年期）', coverTo: '85 歲（每年續保）', payLabel: '一年一期',
@@ -241,7 +241,7 @@ PRODUCTS.push({
 
 /* ===== Go 健康一年定期防癌附約（GOMACR2） ===== */
 PRODUCTS.push({
-  id: 'esun-gomacr2', company: '玉山人壽', companyAlias: '原三商美邦人壽',
+  id: 'esun-gomacr2', endAge: 85, company: '玉山人壽', companyAlias: '原三商美邦人壽',
   name: 'Go 健康一年定期防癌健康保險附約', code: 'GOMACR2', version: '第二版',
   approval: '113/08/08 三品字第00097號函備查；115/09/16 金管保壽字第1150430516號函核准；115/12/01 玉山壽品字第1150000134號函備查',
   source: '玉山人壽官網條款 GOMACR2.pdf', type: '防癌險（附約・一年期）', coverTo: '85 歲（每年續保）', payLabel: '一年一期',

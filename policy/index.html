@@ -68,6 +68,50 @@ ul.list li{margin:5px 0}
 ul.list li small{color:var(--dim);white-space:nowrap}
 .warn{background:var(--gold-bg);border:1px solid #ead9b4;padding:10px 14px;font-size:13.5px}
 .src{font-size:13px;color:var(--dim);word-break:break-all}
+/* 保障總覽 */
+.cov h1{margin-top:22px}
+.lead-n{margin:6px 0 0;color:var(--dim);font-size:14px}
+.bars{background:var(--card);border:1px solid var(--line);padding:8px 16px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 190px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);outline:none}
+.bar-row:last-child{border-bottom:0}
+.bar-row[data-tip]{cursor:help}
+.bar-row[data-tip]:hover .track i,.bar-row[data-tip]:focus .track i{filter:brightness(.9)}
+.bn{font-size:14.5px}
+.track{height:14px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:0 4px 4px 0}
+.bv{text-align:right;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv small{display:block;font-weight:400;font-size:11.5px;color:var(--dim)}
+.dim{color:var(--dim);font-weight:400}
+.gapx{color:#a8261c;font-weight:500}
+.gapx b,.gapx i,.gaps li b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#a8261c;color:#fff;font-size:11.5px;font-style:normal;font-weight:700;margin-right:6px;vertical-align:-2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:12px 14px;display:flex;flex-direction:column;gap:2px;outline:none}
+.tile[data-tip]{cursor:help}
+.tile .tn{font-size:13.5px;color:var(--dim)}
+.tile b{font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile small{font-size:12px;color:var(--dim)}
+.tile.gap{border-top-color:#a8261c;background:#fdf6f5}
+.tile.alt{border-top-color:#d9cfbd}
+.tile.alt b{font-size:15px;padding:3px 0;color:var(--ink)}
+.tile.gap b{font-size:15px;padding:3px 0}
+.gaps{background:#fdf6f5;border:1px solid #efd3cf;border-left:4px solid #a8261c;padding:12px 18px}
+.gaps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.gaps li{display:flex;align-items:flex-start;gap:2px;font-size:14.5px}
+.gaps li b{margin-top:3px;flex:none}
+.gaps li small{display:block;color:var(--dim);font-size:12px}
+.gaps p{margin:10px 0 0;font-size:13px;color:var(--dim)}
+td.nil{color:#c9c2b4;font-weight:400}
+/* 名詞說明與提示框 */
+.term{border-bottom:1px dotted var(--gold);cursor:help;outline:none}
+.term:focus{background:var(--gold-bg)}
+#tip{position:fixed;z-index:50;display:none;max-width:280px;background:#2a2b2f;color:#fff;font-size:13px;line-height:1.6;padding:8px 11px;border-radius:4px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+/* 精簡版 */
+.tools-r{display:flex;align-items:center;gap:14px}
+.brief-t{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;color:var(--ink)}
+.brief-t input{accent-color:var(--gold);width:16px;height:16px}
+.brief-note{display:none;font-size:12.5px;color:var(--dim);margin:14px 0 0}
+body.brief .detail{display:none}
+body.brief .brief-note{display:block}
 .legal{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
 @media (min-width:761px) and (max-width:1100px){
@@ -75,6 +119,13 @@ ul.list li small{color:var(--dim);white-space:nowrap}
  .pick .pr-cell{grid-column:span 3}
 }
 @media (max-width:760px){
+ .bar-row{grid-template-columns:1fr auto;gap:4px 10px}
+ .bar-row .track{grid-column:1/-1;grid-row:2;height:12px}
+ .bars{padding:4px 12px}
+ .tiles{grid-template-columns:1fr 1fr}
+ .tile b{font-size:16.5px}
+ .gaps ul{grid-template-columns:1fr}
+ .tools-r{gap:10px}
  .tbl-wrap table.tot-t{min-width:0;width:auto}
  table.tot-t td:first-child,table.tot-t th:first-child{position:sticky;left:0;z-index:1;min-width:0;width:112px;max-width:112px;font-size:13px;background:var(--card);box-shadow:2px 0 0 var(--line)}
  table.tot-t th:first-child{background:#f4efe4}
@@ -86,14 +137,14 @@ ul.list li small{color:var(--dim);white-space:nowrap}
  table.sum td::before{content:attr(data-k);color:var(--dim);text-align:left;font-weight:400}
  .cards{grid-template-columns:1fr}.page{padding:22px 14px}}
 @page{size:A4;margin:13mm}
-@media print{.tbl-wrap table{min-width:0}body{background:#fff;font-size:12.5px}.page{padding:0;max-width:none}.rows,.tools,.hint.screen{display:none}.card,.oneline,table{background:#fff}tr.tot td{background:#f6efe1}h1{margin-top:10px}h2{break-after:avoid;margin-top:22px}.card .amt{font-size:18px}.pol{break-before:page;margin-top:0;border-top:0;padding-top:0}}
+@media print{#tip,.brief-t{display:none!important}.term{border:0}.cov{break-after:page}.track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gaps,.tile.gap,.gapx b,.gapx i,.gaps li b{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbl-wrap table{min-width:0}body{background:#fff;font-size:12.5px}.page{padding:0;max-width:none}.rows,.tools,.hint.screen{display:none}.card,.oneline,table{background:#fff}tr.tot td{background:#f6efe1}h1{margin-top:10px}h2{break-after:avoid;margin-top:22px}.card .amt{font-size:18px}.pol{break-before:page;margin-top:0;border-top:0;padding-top:0}}
 </style></head><body><div class="page">
 
 <div class="brand"><b>D<i>&amp;</i>P</b>夢想實現計畫・保單白話解說</div>
 
 <div class="rows" id="rows"></div>
 <p class="hint screen" id="prem-hint">身故、完全失能、祝壽金等項目會用到「年繳保費」計算，請填保單面頁上主約的年繳保費（不含附約）；沒填也能看其他項目。</p>
-<div class="tools"><button type="button" class="btn line" id="add">＋ 新增一張保單</button><button type="button" class="btn" onclick="window.print()">列印／存成 PDF</button></div>
+<div class="tools"><button type="button" class="btn line" id="add">＋ 新增一張保單</button><span class="tools-r"><label class="brief-t"><input type="checkbox" id="brief"> 精簡版</label><button type="button" class="btn" onclick="window.print()">列印／存成 PDF</button></span></div>
 
 <div id="out"></div>
 
@@ -214,38 +265,96 @@ ul.list li small{color:var(--dim);white-space:nowrap}
    var rows = $('rows').querySelectorAll('.pick'), multi = rows.length > 1;
    rows.forEach(function(r,i){ r.querySelector('.no').textContent = multi ? '保單 ' + (i+1) : ''; r.querySelector('.del').disabled = !multi; r.querySelector('.no').style.display = multi ? '' : 'none'; });
    if (!P.length){ $('out').innerHTML = '<p class="empty">資料庫裡還沒有商品。</p>'; return }
-   var list = readRows(), h = '';
-   if (multi) h += overview(list);
+   var list = readRows(), h = '', tt = totals(list);
+   h += coverage(list, tt);
+   if (multi) h += overview(list, tt);
    list.forEach(function(x,i){ h += policy(x, multi ? i+1 : 0) });
    h += '<div class="legal">本解說依保單資料與保險公司公開之條款整理，僅協助理解保障內容，實際保障範圍、給付金額與理賠結果，以保險公司核定及保單條款為準。</div>';
    $('out').innerHTML = h;
+   addTerms($('out'));
  }
 
- function overview(list){
+ /* 依共通事件加總各張保單（沒有專屬給付時沿用 FALLBACK） */
+ function totals(list){
+   var evs = list.map(function(x){ var m = {}; (x.p.events ? x.p.events(x.o) : []).forEach(function(e){ m[e.key] = e }); return m });
+   evs.forEach(function(m){ for (var k in FALLBACK) if (!m[k] && m[FALLBACK[k]]) m[k] = m[FALLBACK[k]] });
+   var T = {};
+   EVENTS.forEach(function(E){
+     var t = { tot:0, min:false, pending:false, parts:[] };
+     evs.forEach(function(m,i){
+       var e = m[E[0]]; if (!e) return;
+       if (e.amt == null){ t.pending = true; t.parts.push('保單 '+(i+1)+'：需填保費'); return; }
+       if (e.amt > 0){ t.tot += e.amt; if (e.min) t.min = true; t.parts.push('保單 '+(i+1)+'：'+(e.min?'至少 ':'')+nf(e.amt)); }
+     });
+     T[E[0]] = t;
+   });
+   return { evs:evs, T:T };
+ }
+
+ /* 保障總覽：一次給付長條圖、醫療小卡、目前沒有保障的情況 */
+ var LUMP = [['cancer_severe','重度癌症'],['major_ill','重大傷病（洗腎、中風等）'],['acc_death','意外身故'],['acc_disab','意外重度失能'],['death','生病身故'],['disability','生病造成完全失能']];
+ var MEDT = [['med_hosp5','生病住院 5 天','按天數給付'],['med_misc','住院醫療費用','實支實付，每次最高'],['med_surg','住院開刀一次','例：腹腔鏡膽囊切除'],['med_opsurg','門診手術一次','最高'],['acc_hosp','意外住院 5 天','按天數給付'],['acc_med','意外醫療費用','實支實付，每次最高']];
+ var EXTRA_GAPS = [['ltc','長期照顧','失智或失能、需要長期照護時的每月照顧費用']];
+ /* 本身沒有給付，但其他類型的保單會支付時，不算缺口 */
+ var ALT = {
+   med_hosp5: [['med_misc','住院費用由實支實付支付'],['med_room5','住院費用由實支實付支付']],
+   med_surg: [['med_misc','開刀費用由實支實付支付'],['med_hosp5','住院天數有日額給付']],
+   acc_hosp: [['med_hosp5','由住院醫療險的日額給付'],['med_misc','由住院醫療險實支實付'],['acc_med','意外醫療費用實支實付']],
+   acc_med: [['med_misc','住院部分由醫療險實支實付']]
+ };
+ function altOf(T, k){ var a = ALT[k] || []; for (var i = 0; i < a.length; i++) if (T[a[i][0]] && T[a[i][0]].tot > 0) return a[i][1]; return '' }
+ function amtText(t){ return (t.min?'至少 ':'') + nf(t.tot) }
+ function coverage(list, tt){
+   var T = tt.T, gaps = [], max = 0;
+   LUMP.forEach(function(L){ if (T[L[0]].tot > max) max = T[L[0]].tot });
+   var h = '<section class="cov"><h1>保障總覽</h1><p class="co">'+(list.length > 1 ? '共 '+list.length+' 張保單合計' : esc(list[0].p.name))+'・整理日期 '+today()+'</p>';
+   h += '<p class="lead-n">依條款加總的大約金額，讓你一眼看出「發生什麼事、大概能領多少」，以及哪些情況目前沒有保障。</p>';
+   h += '<h2>一次領的保障金</h2><div class="bars">' + LUMP.map(function(L){
+     var t = T[L[0]];
+     if (t.tot > 0) return '<div class="bar-row" tabindex="0" data-tip="'+esc(t.parts.join('\n'))+'"><span class="bn">'+esc(L[1])+'</span><span class="track"><i style="width:'+Math.max(2, t.tot/max*100).toFixed(1)+'%"></i></span><span class="bv">'+amtText(t)+(t.pending?'<small>另有保單需填保費</small>':'')+'</span></div>';
+     if (t.pending) return '<div class="bar-row"><span class="bn">'+esc(L[1])+'</span><span class="track"></span><span class="bv dim">需填保費才能算</span></div>';
+     gaps.push([L[1], '']);
+     return '<div class="bar-row gap"><span class="bn">'+esc(L[1])+'</span><span class="track"></span><span class="bv gapx"><b aria-hidden="true">!</b>目前沒有保障</span></div>';
+   }).join('') + '</div>';
+   h += '<h2>醫療保障</h2><div class="tiles">' + MEDT.map(function(M){
+     var t = T[M[0]];
+     if (t.tot > 0) return '<div class="tile" tabindex="0" data-tip="'+esc(t.parts.join('\n'))+'"><span class="tn">'+esc(M[1])+'</span><b>'+amtText(t)+'</b><small>'+esc(M[2])+'</small></div>';
+     if (t.pending) return '<div class="tile"><span class="tn">'+esc(M[1])+'</span><b class="dim">需填保費</b><small>'+esc(M[2])+'</small></div>';
+     var alt = altOf(T, M[0]);
+     if (alt) return '<div class="tile alt"><span class="tn">'+esc(M[1])+'</span><b class="dim">有保障</b><small>'+esc(alt)+'</small></div>';
+     gaps.push([M[1], M[2]]);
+     return '<div class="tile gap"><span class="tn">'+esc(M[1])+'</span><b class="gapx"><i aria-hidden="true">!</i>目前沒有保障</b><small>'+esc(M[2])+'</small></div>';
+   }).join('') + '</div>';
+   EXTRA_GAPS.forEach(function(g){ if (!T[g[0]] || !T[g[0]].tot) gaps.push([g[1], g[2]]) });
+   if (gaps.length) h += '<h2>目前沒有保障的情況</h2><div class="gaps"><ul>' + gaps.map(function(g){ return '<li><b aria-hidden="true">!</b><span>'+esc(g[0])+(g[1]?'<small>'+esc(g[1])+'</small>':'')+'</span></li>' }).join('') + '</ul>'
+     + '<p>以上情況，表上的保單都沒有給付。是否需要準備、準備多少，依每個人的家庭與財務狀況不同，可以一起討論。</p></div>';
+   h += '<p class="hint">長條長短代表一次給付金額的大小；滑鼠移到長條或小卡上（手機用手指點一下）可以看到每張保單各賠多少。</p>';
+   return h + '</section>';
+ }
+
+ function overview(list, tt){
    var h = '<h1>保單總覽</h1><p class="co">共 '+list.length+' 張保單・整理日期 '+today()+'</p>';
    var premKnown = list.every(function(x){return x.o.premium}), premSum = list.reduce(function(a,x){return a + x.o.premium},0);
    h += '<h2>手上的保單</h2><div class="tbl-wrap"><table class="ov"><tr><th></th><th>公司</th><th>商品</th><th class="num">保額</th><th class="num">年繳保費</th><th>繳費</th><th>目前</th></tr>'
      + list.map(function(x,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(x.p.company)+'</td><td>'+esc(x.p.name)+'<small>'+esc(x.p.type)+'</small></td><td class="num">'+esc(sumText(x.p, x.o))+'</td><td class="num">'+(x.o.premium?nf(x.o.premium):'未填')+'</td><td>'+esc(payText(x))+'</td><td>第 '+x.o.year+' 年</td></tr>' }).join('')
      + '<tr class="tot"><td></td><td colspan="3">每年保費合計</td><td class="num">'+(premSum?nf(premSum):'—')+(premKnown||!premSum?'':'<small>有保單未填保費</small>')+'</td><td colspan="2"></td></tr></table></div>';
    // 合計表
-   var evs = list.map(function(x){ var m = {}; (x.p.events ? x.p.events(x.o) : []).forEach(function(e){ m[e.key] = e }); return m });
-   var used = EVENTS.filter(function(E){ return evs.some(function(m){return m[E[0]]}) });
-   evs.forEach(function(m){ for (var k in FALLBACK) if (!m[k] && m[FALLBACK[k]]) m[k] = m[FALLBACK[k]] });
+   var evs = tt.evs, T = tt.T;
+   var used = EVENTS.filter(function(E){ var t = T[E[0]]; return t.tot > 0 || t.pending });
    var head = '<tr><th>如果發生</th>' + list.map(function(x,i){return '<th class="num">保單 '+(i+1)+'</th>'}).join('') + '<th class="num">合計</th></tr>';
    var body = used.map(function(E){
-     var tot = 0, min = false, pending = false;
+     var t = T[E[0]];
      var cells = evs.map(function(m){
        var e = m[E[0]];
-       if (!e) return '<td class="num">—<small>不賠</small></td>';
-       if (e.amt == null){ pending = true; return '<td class="num">—<small>需填保費</small></td>'; }
-       tot += e.amt; if (e.min) min = true;
+       if (!e || (e.amt != null && e.amt <= 0)) return '<td class="num nil">—</td>';
+       if (e.amt == null) return '<td class="num nil">需填保費</td>';
        return '<td class="num">'+(e.min?'至少 ':'')+nf(e.amt)+(e.note?'<small>'+esc(e.note)+'</small>':'')+'</td>';
      }).join('');
-     return '<tr><td>'+esc(E[1])+'</td>'+cells+'<td class="num hl">'+(tot?(min?'至少 ':'')+nf(tot):'—')+(pending?'<small>另有保單需填保費</small>':'')+'</td></tr>';
+     return '<tr><td>'+esc(E[1])+'</td>'+cells+'<td class="num hl">'+(t.tot?amtText(t):'—')+(t.pending?'<small>另有保單需填保費</small>':'')+'</td></tr>';
    }).join('');
    h += '<h2>同一件事發生時，合計大約賠多少</h2><div class="tbl-wrap"><table class="tot-t">'+head+body+'</table></div>';
    if (list.length > 4) h += '<p class="hint screen">保單較多時，表格可以左右滑動查看「合計」欄。</p>';
-   h += '<p class="hint">「—」表示該保單沒有這項給付。各保單的詳細條件與不賠的情況，請看下方逐張解說。</p>';
+   h += '<p class="hint">只列出至少有一張保單會賠的情況；「—」表示那張保單沒有這項給付。沒有保障的情況請看上方「目前沒有保障的情況」，各保單的詳細條件請看下方逐張解說。</p>';
    return h;
  }
 
@@ -262,6 +371,7 @@ ul.list li small{color:var(--dim);white-space:nowrap}
        + (b.eg?'<p class="eg">例：'+esc(b.eg)+'</p>':'') + '</div>';
    }).join('') + '</div>';
    if (!o.premium && p.needsPremium) h += '<p class="hint">※ '+esc(p.needsPremium)+'</p>';
+   h += '<div class="detail">';
    (p.tables ? p.tables(o) : []).forEach(function(t){
      h += '<h2>'+esc(t.h)+'</h2><div class="tbl-wrap"><table class="ref"><tr>' + t.head.map(function(c,i){return '<th'+(i>=t.head.length-2&&i>0?' class="num"':'')+'>'+esc(c)+'</th>'}).join('') + '</tr>'
        + t.rows.map(function(r){ return '<tr>' + r.map(function(c,i){return '<td'+(i>=r.length-2&&i>0?' class="num"':'')+'>'+esc(c)+'</td>'}).join('') + '</tr>' }).join('') + '</table></div>'
@@ -274,8 +384,70 @@ ul.list li small{color:var(--dim);white-space:nowrap}
    h += '<h2>要注意的事</h2><ul class="list">' + p.notes.map(function(e){return '<li>'+esc(e[0])+' <small>'+esc(e[1])+'</small></li>'}).join('') + '</ul>';
    if (p.unclear && p.unclear.length) h += '<h2>需要向保險公司確認</h2><div class="warn"><ul class="list">' + p.unclear.map(function(u){return '<li>'+esc(u)+'</li>'}).join('') + '</ul></div>';
    h += '<h2>條款來源</h2><p class="src">'+esc(p.source)+'・'+esc(p.code)+' '+esc(p.version)+'<br>'+esc(p.approval)+'<br>條款會改版，請以保單所附條款為準。</p>';
+   h += '</div>';
+   h += '<p class="brief-note">精簡版已省略：參考表、情境試算、不賠的情況、注意事項與條款來源。取消勾選「精簡版」即可看完整內容。</p>';
    return h + '</section>';
  }
+
+ /* 專有名詞白話說明（點一下或滑鼠移過去顯示） */
+ var GLOSS = {
+   '實支實付':'照醫療收據上自己付的金額實報實銷，有最高限額。',
+   '自負額':'每次要先自己負擔的金額，超過的部分保險才賠。',
+   '保單價值準備金':'保險公司為這張保單累積的準備金，和解約金、保單借款有關，金額看保單附表。',
+   '解約金':'中途解約時可以拿回的錢。',
+   '特定處置':'條款表上列出、不算手術的治療，例如心導管放支架、體外震波碎石。',
+   '等待期':'投保後一段期間內（例如 30 或 90 天）發生的疾病不賠。',
+   '寬限期':'保費晚繳的緩衝期（30 天），期間內出事仍然有保障。',
+   '停效':'超過寬限期還沒繳保費，保障會暫停。',
+   '復效':'停效後補繳保費，讓保單恢復有效。',
+   '要保人':'付保費、擁有這張保單的人。',
+   '被保險人':'這張保單保障的對象。',
+   '受益人':'可以領保險金的人。',
+   '附加條款':'只能加在指定保單上的額外保障。',
+   '附約':'加在主約上的保單；主約終止，附約也會跟著終止。',
+   '主約':'保單的主體，附約要附加在主約上。',
+   '減額繳清':'不再繳保費，用已累積的價值換成較小的保額，保障繼續。',
+   '保費免繳':'符合條件後，之後的保費都不用再繳，保障照常。',
+   '重大傷病證明':'健保核發的重大傷病卡，例如癌症、洗腎、中風等。',
+   '重大傷病卡':'健保核發的重大傷病證明，例如癌症、洗腎、中風等。',
+   '日額':'按天數計算，每天賠固定金額，不用看收據。',
+   '原位癌':'癌細胞還沒有擴散的最早期癌症（零期）。',
+   '續保':'保險期間到期後繼續投保。'
+ };
+ var GLOSS_RE = new RegExp('(' + Object.keys(GLOSS).sort(function(a,b){return b.length-a.length}).join('|') + ')', 'g');
+ function addTerms(root){
+   var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+     var p = n.parentNode; if (!p || p.closest('.term, h1, h2, th, .tn, .bn, small, select, label')) return NodeFilter.FILTER_REJECT;
+     GLOSS_RE.lastIndex = 0; return GLOSS_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+   }}), nodes = [];
+   while (w.nextNode()) nodes.push(w.currentNode);
+   nodes.forEach(function(n){
+     var span = document.createElement('span');
+     span.innerHTML = esc(n.nodeValue).replace(GLOSS_RE, function(m){ return '<span class="term" tabindex="0" data-tip="'+esc(m+'：'+GLOSS[m])+'">'+m+'</span>' });
+     n.parentNode.replaceChild(span, n);
+   });
+ }
+
+ /* 共用提示框：專有名詞與長條圖都用它 */
+ var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+ var tipFor = null, tipAt = 0;
+ function showTip(el){
+   if (tipFor !== el) tipAt = Date.now();
+   tipFor = el; tip.textContent = el.getAttribute('data-tip'); tip.style.display = 'block';
+   var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+   var left = Math.min(Math.max(8, r.left + r.width/2 - tw/2), window.innerWidth - tw - 8);
+   var top = r.bottom + 8; if (top + th > window.innerHeight - 8) top = r.top - th - 8;
+   tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
+ }
+ function hideTip(){ tip.style.display = 'none'; tipFor = null }
+ document.addEventListener('mouseover', function(e){ var el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el) });
+ document.addEventListener('mouseout', function(e){ var el = e.target.closest && e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hideTip() });
+ document.addEventListener('focusin', function(e){ var el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el) });
+ document.addEventListener('focusout', hideTip);
+ document.addEventListener('click', function(e){ var el = e.target.closest && e.target.closest('[data-tip]'); if (el){ if (tipFor === el && Date.now() - tipAt > 400) hideTip(); else showTip(el) } else hideTip() });
+ window.addEventListener('scroll', function(){ if (tipFor) showTip(tipFor) }, { passive: true });
+
+ $('brief').addEventListener('change', function(){ document.body.classList.toggle('brief', this.checked) });
  function today(){var d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
 
  $('add').addEventListener('click', function(){ var rs = $('rows').querySelectorAll('.pick'); addRow(rs[rs.length-1]); });

@@ -70,7 +70,16 @@ ul.list li small{color:var(--dim);white-space:nowrap}
 .src{font-size:13px;color:var(--dim);word-break:break-all}
 .legal{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
+@media (min-width:761px) and (max-width:1100px){
+ .pick{grid-template-columns:1fr 1fr 1fr 34px}
+ .pick .pr-cell{grid-column:span 3}
+}
 @media (max-width:760px){
+ .tbl-wrap table.tot-t{min-width:0;width:auto}
+ table.tot-t td:first-child,table.tot-t th:first-child{position:sticky;left:0;z-index:1;min-width:0;width:112px;max-width:112px;font-size:13px;background:var(--card);box-shadow:2px 0 0 var(--line)}
+ table.tot-t th:first-child{background:#f4efe4}
+ table.tot-t th,table.tot-t td{padding:7px 6px}
+ table.tot-t td.num,table.tot-t th.num{font-size:13px;min-width:104px}
  .pick{grid-template-columns:1fr 1fr}.pick .wide{grid-column:1/-1}.pick .del-cell{grid-column:2;justify-self:end}
  table.sum,table.sum tbody,table.sum tr,table.sum td{display:block;width:100%}table.sum tr:first-child{display:none}
  table.sum td{border-top:0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.sum tr:nth-child(2) td:first-child{border-top:1px solid var(--line)}
@@ -153,8 +162,8 @@ ul.list li small{color:var(--dim);white-space:nowrap}
    var div = document.createElement('form');
    div.className = 'pick'; div.setAttribute('onsubmit','return false');
    div.innerHTML = '<div class="no"></div>'
-     + '<div class="wide"><label for="co'+id+'">保險公司</label><select class="f-co" id="co'+id+'">'+coOptions(co)+'</select></div>'
-     + '<div class="wide"><label for="pr'+id+'">商品</label><select class="f-prod" id="pr'+id+'"></select></div>'
+     + '<div class="wide co-cell"><label for="co'+id+'">保險公司</label><select class="f-co" id="co'+id+'">'+coOptions(co)+'</select></div>'
+     + '<div class="wide pr-cell"><label for="pr'+id+'">商品</label><select class="f-prod" id="pr'+id+'"></select></div>'
      + '<div class="sum-cell"><label for="su'+id+'" class="sum-l">保額</label><div class="unit"><input class="f-sum" id="su'+id+'" type="number" min="0" step="1" inputmode="decimal"><span class="sum-u">萬</span></div></div>'
      + '<div><label for="pm'+id+'">主約年繳保費</label><div class="unit"><input class="f-prem" id="pm'+id+'" type="number" min="0" step="100" inputmode="numeric" placeholder="選填"><span>元</span></div></div>'
      + '<div><label for="yr'+id+'">目前第幾年</label><div class="unit"><input class="f-year" id="yr'+id+'" type="number" min="1" max="90" step="1" inputmode="numeric"><span>年</span></div></div>'
@@ -167,7 +176,7 @@ ul.list li small{color:var(--dim);white-space:nowrap}
      var p = P[+prod.value]; if (!p) return;
      var sf = p.sumField || { label:'保額', unit:'萬' };
      div.querySelector('.sum-l').textContent = sf.label; div.querySelector('.sum-u').textContent = sf.unit;
-     div.querySelector('.sum-cell').style.visibility = p.noSum ? 'hidden' : '';
+     div.querySelector('.sum-cell').style.display = p.noSum ? 'none' : '';
      div.querySelector('.f-sum').value = p.defaults.sumWan; div.querySelector('.f-year').value = p.defaults.year; div.querySelector('.f-prem').value = '';
      var ext = div.querySelector('.ext');
      ext.innerHTML = (p.extra || []).map(function(e,j){

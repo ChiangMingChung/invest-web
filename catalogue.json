@@ -194,15 +194,15 @@
   "tags": "統一 台股 科技 境內 累積",
   "url": "https://www.ezmoney.com.tw/funds/info/36",
   "perf": {
-   "asOf": "2026/10/30",
+   "asOf": "2026/11/30",
    "source": "統一投信官網（Morningstar、投信投顧公會）",
    "url": "https://www.ezmoney.com.tw/Funds/ComparePrint",
    "returns": {
-    "1": 80.19,
-    "2": 175.6,
-    "3": 291.44,
-    "5": 369.28,
-    "since": 6852.4
+    "1": 47.56,
+    "2": 136.05,
+    "3": 194.33,
+    "5": 281.18,
+    "since": 5849.8
    },
    "inception": "1998/08/11"
   }
@@ -215,15 +215,15 @@
   "tags": "統一 台股 中小 境內 累積",
   "url": "https://www.ezmoney.com.tw/funds/info/30",
   "perf": {
-   "asOf": "2026/10/30",
+   "asOf": "2026/11/30",
    "source": "統一投信官網（Morningstar、投信投顧公會）",
    "url": "https://www.ezmoney.com.tw/Funds/ComparePrint",
    "returns": {
-    "1": 85.18,
-    "2": 171.64,
-    "3": 260.62,
-    "5": 309.55,
-    "since": 8006.97
+    "1": 49.06,
+    "2": 126.69,
+    "3": 169.49,
+    "5": 218.13,
+    "since": 6565.76
    },
    "inception": "1994/11/01"
   }
